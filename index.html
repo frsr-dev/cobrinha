@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Snake Game</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+/* Body único: background GIF + overlay escuro */
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background:
+    linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)),
+    url("data:image/jpeg;base64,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") center/cover no-repeat;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* Container levemente translúcido para mostrar o fundo */
+.container-game {
+  max-width: 520px;
+  margin: 28px auto;
+}
+
+/* Card do jogo com fundo translúcido */
+.game-card {
+  background: rgba(255,255,255,0.12); /* leve vidro */
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+/* Grid: ligeiramente translúcido para ver o GIF através */
+.grid {
+  width: 400px;
+  height: 400px;
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 6px;
+  margin: 12px auto 16px;
+  background: rgba(255,255,255,0.06);
+  padding: 6px;
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+}
+
+/* cada célula */
+.grid div {
+  background: rgba(255,255,255,0.04);
+  border-radius: 6px;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  transition: background .08s, transform .06s;
+}
+
+/* snake e food visíveis em cima do fundo */
+.snake {
+  background: linear-gradient(180deg,#2ecc71,#1e7a3a) !important;
+  box-shadow: 0 0 8px rgba(46,204,113,0.25) inset;
+}
+.food {
+  background: linear-gradient(180deg,#ff6b6b,#c0392b) !important;
+  box-shadow: 0 0 10px rgba(255,107,107,0.25) inset;
+}
+
+/* controles */
+.controls { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; }
+.controls .arrow { width:56px; height:56px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-weight:700; user-select:none; }
+
+/* info */
+.info { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:8px; color: #fff; }
+
+/* responsivo */
+@media (max-width:520px){
+  .grid{width:320px;height:320px}
+  .controls .arrow { width:48px; height:48px; }
+}
+</style>
+</head>
+<body>
+  <div class="container-game container p-4 rounded shadow-sm text-center game-card">
+    <h2 class="mb-1 text-white">Snake Game</h2>
+    <p class="text-muted mb-3" style="color:rgba(255,255,255,0.85)">Tuned Version — English</p>
+
+    <div class="info mb-2">
+      <div style="color: #fff">Score: <span id="score" class="badge bg-secondary">0</span></div>
+      <div><button id="start" class="btn btn-success btn-sm">Start / Restart</button></div>
+    </div>
+
+    <div id="grid" class="grid" aria-label="game grid"></div>
+
+    <div class="controls mt-3">
+      <div class="d-flex flex-column align-items-center">
+        <div id="up" class="arrow btn btn-outline-light mb-2">↑</div>
+        <div class="d-flex gap-2">
+          <div id="left" class="arrow btn btn-outline-light">←</div>
+          <div id="down" class="arrow btn btn-outline-light">↓</div>
+          <div id="right" class="arrow btn btn-outline-light">→</div>
+        </div>
+      </div>
+    </div>
+
+    <small class="text-muted d-block mt-3" style="color:rgba(255,255,255,0.8)">Use arrow keys or touch buttons (mobile friendly).</small>
+  </div>
+
+<script>
+(function(){
+  const gridEl = document.getElementById('grid');
+  const scoreEl = document.getElementById('score');
+  const startBtn = document.getElementById('start');
+
+  const width = 10;
+  const size = width * width;
+  let squares = [];
+  let snake = [2,1,0];
+  let direction = 1;
+  let foodIndex = null;
+  let score = 0;
+  let interval = null;
+  let speed = 200;
+  let running = false;
+
+  function createGrid(){
+    gridEl.innerHTML = '';
+    squares = [];
+    for(let i=0; i<size; i++){
+      const cell = document.createElement('div');
+      cell.dataset.index = i;
+      gridEl.appendChild(cell);
+      squares.push(cell);
+    }
+  }
+
+  function drawSnake(){
+    squares.forEach(s => s.classList.remove('snake','food'));
+    snake.forEach(i => squares[i]?.classList.add('snake'));
+    if(foodIndex !== null) squares[foodIndex]?.classList.add('food');
+  }
+
+  function placeFood(){
+    let idx;
+    do {
+      idx = Math.floor(Math.random() * size);
+    } while (snake.includes(idx));
+    foodIndex = idx;
+    squares[foodIndex].classList.add('food');
+  }
+
+  function resetGame(){
+    clearInterval(interval);
+    score = 0;
+    scoreEl.textContent = score;
+    snake = [2,1,0];
+    direction = 1;
+    foodIndex = null;
+    speed = 200;
+    running = false;
+    squares.forEach(s => s.className = '');
+    drawSnake();
+  }
+
+  function startGame(){
+    resetGame();
+    placeFood();
+    drawSnake();
+    running = true;
+    interval = setInterval(tick, speed);
+    console.log('Game started. Use arrow keys or touch buttons to move the snake.');
+  }
+
+  function gameOver(){
+    clearInterval(interval);
+    running = false;
+    alert('Game Over! Your score: ' + score);
+    console.log('Game over. Final score:', score);
+  }
+
+  function tick(){
+    const head = snake[0];
+    const newHead = head + direction;
+
+    const hitBottom = (newHead >= size && direction === width);
+    const hitTop = (newHead < 0 && direction === -width);
+    const hitRight = (head % width === width -1 && direction === 1);
+    const hitLeft = (head % width === 0 && direction === -1);
+
+    if (hitBottom || hitTop || hitRight || hitLeft) { gameOver(); return; }
+    if (snake.includes(newHead)) { gameOver(); return; }
+
+    snake.unshift(newHead);
+
+    if (newHead === foodIndex){
+      score++;
+      scoreEl.textContent = score;
+      if (score % 3 === 0 && speed > 60){
+        speed = Math.max(60, speed - 15);
+        clearInterval(interval);
+        interval = setInterval(tick, speed);
+      }
+      placeFood();
+    } else {
+      const tail = snake.pop();
+      squares[tail]?.classList.remove('snake');
+    }
+    drawSnake();
+  }
+
+  function handleKey(e){
+    if(!running && e.key.startsWith('Arrow')) startGame();
+    if(e.key === 'ArrowUp' && direction !== width) direction = -width;
+    if(e.key === 'ArrowDown' && direction !== -width) direction = width;
+    if(e.key === 'ArrowLeft' && direction !== 1) direction = -1;
+    if(e.key === 'ArrowRight' && direction !== -1) direction = 1;
+  }
+
+  document.addEventListener('keydown', handleKey);
+  document.getElementById('up').addEventListener('click', ()=>{ if(!running) startGame(); if(direction !== width) direction = -width; });
+  document.getElementById('down').addEventListener('click', ()=>{ if(!running) startGame(); if(direction !== -width) direction = width; });
+  document.getElementById('left').addEventListener('click', ()=>{ if(!running) startGame(); if(direction !== 1) direction = -1; });
+  document.getElementById('right').addEventListener('click', ()=>{ if(!running) startGame(); if(direction !== -1) direction = 1; });
+  startBtn.addEventListener('click', startGame);
+
+  createGrid();
+  drawSnake();
+})();
+</script>
+</body>
+</html>
